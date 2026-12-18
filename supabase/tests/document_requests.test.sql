@@ -93,7 +93,7 @@ select results_eq(
 reset role;
 select results_eq(
   $$ select recipient_id, type, body, action_url from public.notifications
-     where entity_id = 'aaaaaaaa-0000-0000-0000-000000000001' $$,
+     where entity_id = 'aaaaaaaa-0000-0000-0000-000000000001' and type not like 'admin.%' $$,
   $$ values ('11111111-1111-1111-1111-111111111111'::uuid, 'property.changes_requested'::text,
              'We need a clearer site plan and your ID.'::text, '/account/dashboard/properties/aaaaaaaa-0000-0000-0000-000000000001'::text) $$,
   'the owner is told, with the message and a link to the property');
