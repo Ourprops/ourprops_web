@@ -32,6 +32,11 @@ const COLOURS = {
     orange: "#FF6B35",
 }
 
+// The logo, from the brand bucket in Supabase Storage (public): it loads wherever the email is opened, before the site is
+// live and from local or preview builds, which a link to the site itself would not. A PNG, because Gmail and Outlook
+// don't show SVG. It is 84 by 112 pixels, so it is shown at 21 by 28 to keep its shape.
+export const LOGO_URL = "https://eotnnulvfwwqxtkztsue.supabase.co/storage/v1/object/public/brand/logo.png"
+
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 // Our own words only, but escaped all the same so a stray & or < can't break the email
@@ -73,7 +78,7 @@ export function renderEmail(email: EmailContent, siteUrl = "{{ .SiteURL }}") {
           <tr>
             <td style="padding: 0 4px 20px;">
               <a href="${href(siteUrl)}" style="text-decoration: none; color: ${COLOURS.ink};">
-                <img src="${href(siteUrl)}/logo.png" width="28" height="28" alt="" style="vertical-align: middle; border: 0;">
+                <img src="${LOGO_URL}" width="21" height="28" alt="" style="vertical-align: middle; border: 0;">
                 <span style="vertical-align: middle; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: ${COLOURS.ink};">&nbsp;OurProps</span>
               </a>
             </td>

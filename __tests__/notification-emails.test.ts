@@ -10,6 +10,7 @@ import {
     sendNotificationEmail,
     sendWithResend,
 } from "@/lib/notifications/email"
+import { LOGO_URL } from "@/emails/layout"
 import { countUnseenNotifications, listRecentNotifications } from "@/lib/supabase/notifications"
 
 // the routes' service role client
@@ -84,7 +85,13 @@ describe("the notification email", () => {
     it("fills in the site's address, not Supabase's {{ }} variables, which nobody would fill in", () => {
         const { html } = renderNotificationEmail(ownerUpdate, SITE)
         expect(html).not.toContain("{{")
-        expect(html).toContain('src="https://ourprops.com/logo.png"')
+        expect(html).toContain('href="https://ourprops.com"')
+    })
+
+    it("shows the PNG logo from Supabase Storage at its own shape, so it loads in any inbox, before the site is live", () => {
+        const { html } = renderNotificationEmail(ownerUpdate, SITE)
+        expect(LOGO_URL).toMatch(/^https:\/\/.+\/storage\/v1\/object\/public\/brand\/logo\.png$/)
+        expect(html).toContain(`<img src="${LOGO_URL}" width="21" height="28"`)
     })
 
     it("sends admins to the admin console, and says why they got it", () => {
