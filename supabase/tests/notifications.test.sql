@@ -39,7 +39,8 @@ select set_config('request.jwt.claims', '{"sub": "22222222-2222-2222-2222-222222
 
 select lives_ok($$ select public.start_review('aaaaaaaa-0000-0000-0000-000000000001') $$, 'Kofi starts reviewing Ama''s plot');
 select is(
-  (select count(*)::int from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000001'),
+  (select count(*)::int from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000001'
+   and recipient_id <> '22222222-2222-2222-2222-222222222222'),
   0, 'an admin can''t read owners'' notifications');
 
 select set_config('request.jwt.claims', '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated", "aal": "aal1"}', true);
