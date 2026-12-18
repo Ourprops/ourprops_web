@@ -81,13 +81,15 @@ select throws_ok($$ select * from public.properties $$, '42501', null, 'a visito
 reset role;
 update public.properties set status = 'submitted' where id = 'aaaaaaaa-0000-0000-0000-000000000004';
 select results_eq(
-  $$ select type, title, body from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000004' $$,
+  $$ select type, title, body from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000004'
+     and type not like 'admin.%' $$,
   $$ values ('property.submitted'::text, 'We''ve received your property'::text,
              'Plot at Aburi is with us, reference PROP-draf04. We''ll start checking it soon.'::text) $$,
   'the owner is told their property has arrived, with its reference');
 update public.properties set status = 'under_review' where id = 'aaaaaaaa-0000-0000-0000-000000000004';
 select is(
-  (select count(*)::int from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000004'),
+  (select count(*)::int from public.notifications where entity_id = 'aaaaaaaa-0000-0000-0000-000000000004'
+   and type not like 'admin.%'),
   2, 'and, as before, when we start checking it');
 
 select * from finish();

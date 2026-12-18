@@ -206,6 +206,7 @@ export type Database = {
           action_url: string | null
           body: string
           created_at: string
+          email_attempts: number
           email_failed: boolean
           emailed_at: string | null
           entity_id: string
@@ -220,6 +221,7 @@ export type Database = {
           action_url?: string | null
           body: string
           created_at?: string
+          email_attempts?: number
           email_failed?: boolean
           emailed_at?: string | null
           entity_id: string
@@ -234,6 +236,7 @@ export type Database = {
           action_url?: string | null
           body?: string
           created_at?: string
+          email_attempts?: number
           email_failed?: boolean
           emailed_at?: string | null
           entity_id?: string

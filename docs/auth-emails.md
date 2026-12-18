@@ -52,8 +52,8 @@ In the Supabase dashboard for the production project:
 2. **Authentication → Emails**, for each email in the table above:
    - **Reset Password:** subject `Reset your OurProps password`; body: paste all of `supabase/templates/recovery.html`.
    - **Confirm signup:** subject `Confirm your email for OurProps`; body: paste all of `supabase/templates/confirmation.html`.
-   - The logo in the emails loads from `<Site URL>/logo.png`, so set the Site URL (step 1) first.
-3. **Sending real emails.** Supabase's built-in email service only sends a few emails an hour, and only to your team's addresses. For real users, set up custom SMTP (**Authentication → Emails → SMTP Settings**) with an email provider. This hasn't been chosen yet; Resend, Brevo and Postmark all work. It also unblocks email notifications.
+   - The logo loads from `brand/logo.png` in the production project's Supabase Storage (public bucket), so it shows before the site is live. Keep that file there; it's a PNG because Gmail and Outlook don't show SVG.
+3. **Sending real emails.** Supabase's built-in email service only sends a few emails an hour, and only to your team's addresses. For real users, set up custom SMTP (**Authentication → Emails → SMTP Settings**) with an email provider. Notification emails are separate: the app sends those through Resend (docs/notification-emails.md).
 4. **Rate limits** (Authentication → Rate Limits). The default number of reset emails per hour is fine to start with.
 
 ## Checking it works
