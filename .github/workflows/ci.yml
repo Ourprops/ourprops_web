@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - run: npm ci --legacy-peer-deps
@@ -24,4 +24,5 @@ jobs:
 
       - run: npm run test
 
-      - run: npm run build
+      # No build here: Vercel builds every pull request with the app's real settings (its check on the PR), and this
+      # job has none of them, so a build here could only fail on a missing environment variable.
