@@ -38,6 +38,8 @@ const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
     }
 })
 
+const scrollTo = vi.fn()
+
 function renderWithQuery(ui: ReactNode) {
     return render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>)
 }
@@ -97,6 +99,9 @@ beforeEach(() => {
     // shouldAdvanceTime keeps waitFor working while the autosave timer is faked
     vi.useFakeTimers({ shouldAdvanceTime: true })
     vi.stubGlobal('fetch', fetchMock)
+    // jsdom doesn't scroll
+    vi.stubGlobal('scrollTo', scrollTo)
+    scrollTo.mockClear()
     fetchMock.mockClear()
     storageUpload.mockClear()
     window.history.replaceState(null, '', '/account/dashboard/properties/new')
@@ -1286,6 +1291,25 @@ describe('Registration flow', () => {
         renderWithQuery(<NewPropertyFlow draft={null} mapsApiKey="" />)
 
         expect(screen.getByText('Cancel').closest('a')?.getAttribute('href')).toBe('/account/dashboard')
+    })
+
+    test('opens each screen at the top, but never scrolls while the user is filling one in', () => {
+        renderWithQuery(<NewPropertyFlow draft={null} mapsApiKey="" />)
+        scrollTo.mockClear()
+
+        fireEvent.click(screen.getByRole('button', { name: /get started/i }))
+        expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 0, behavior: 'instant' })
+
+        typeInto('Property name', 'East Legon house')
+        fireEvent.click(screen.getByRole('radio', { name: /residential/i }))
+        expect(scrollTo).toHaveBeenCalledTimes(1)
+
+        fireEvent.click(continueButton())
+        expect(useNewPropertyStore.getState().screen).toBe('location')
+        expect(scrollTo).toHaveBeenCalledTimes(2)
+
+        act(() => useNewPropertyStore.getState().handleBack())
+        expect(scrollTo).toHaveBeenCalledTimes(3)
     })
 
     test('goes from the start screen through details to location', () => {
