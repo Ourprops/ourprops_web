@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useLayoutEffect } from "react"
 
 import type { SavedDraft } from "@/lib/validators/property"
 import { useNewPropertyStore } from "@/stores/new-property-store"
@@ -34,6 +34,12 @@ export default function NewPropertyFlow({ draft, mapsApiKey }: NewPropertyFlowPr
             reset()
         }
     }, [draft])
+
+    // Changing screens doesn't change the page, so the browser keeps the old scroll position and the new screen
+    // would open with its first fields behind the header. "instant" skips the site-wide smooth scrolling.
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, behavior: "instant" })
+    }, [screen])
 
     return (
         <main className="flex-1">

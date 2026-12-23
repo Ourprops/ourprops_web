@@ -73,7 +73,8 @@ export default function ProgressIndicator() {
     const current = isReview ? steps.length : steps.findIndex((step) => step.screens.includes(screen))
 
     return (
-        <header className="material sticky top-0 z-40 border-b border-border">
+        // Solid, not the translucent "material": the form's fields and boxes would show through it while scrolling
+        <header className="sticky top-0 z-40 border-b border-border bg-card">
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-5 pt-3 pb-4 md:pt-4">
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
                     <Button
