@@ -213,9 +213,9 @@ The current visibility values mean:
 
 | Visibility | Public page behavior                                                                         |
 | ---------- | -------------------------------------------------------------------------------------------- |
-| `private`  | Restricted; no general public exposure.                                                      |
-| `unlisted` | Available through a direct link, but not intended for general browsing or indexing.          |
-| `public`   | Eligible for public discovery and browsing.                                                  |
+| `private`  | The default. No public page: only the owner, and our team for its review, can see it.        |
+| `unlisted` | The owner turned sharing on: available through a direct link once verified, never indexed.   |
+| `public`   | Not used. Reserved for public discovery and browsing.                                        |
 
 Visibility concerns the public property representation, not document access. A public or unlisted property page must not reveal confidential document paths, national-ID data, private contacts, internal notes, or audit-log contents. The final field list for the public page and whether an owner can hide ownership details remain product decisions.
 

@@ -27,7 +27,7 @@ export const PIPELINE = [
     { status: "submitted", label: "Sent", note: "Waiting for a reviewer" },
     { status: "under_review", label: "In review", note: "Being checked" },
     { status: "action_required", label: "Waiting on owner", note: "We asked for something" },
-    { status: "active", label: "Verified", note: "Live, with a public record" },
+    { status: "active", label: "Verified", note: "Public only if the owner shares it" },
     { status: "suspended", label: "Paused", note: "Being checked again" },
 ] as const
 

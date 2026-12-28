@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, MapPin } from "lucide-react"
+import { ArrowUpRight, ChevronRight, LockKeyhole, MapPin } from "lucide-react"
 import Link from "next/link"
 
 import { PropertyProgress } from "@/components/owner/property-progress"
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" })
 
-// One property: where it is, how far it has got, and what happens next. A verified one can be shared.
+// One property: where it is, how far it has got, and what happens next. A verified one is private until its owner shares it.
 export function PropertyCard({ property, index = 0 }: { property: OwnPropertySummary; index?: number }) {
     const href =
         property.status === "draft" ? `/account/dashboard/properties/new?draft=${property.id}` : `/account/dashboard/properties/${property.id}`
@@ -56,7 +56,18 @@ export function PropertyCard({ property, index = 0 }: { property: OwnPropertySum
                 <span className="text-xs text-muted-foreground">Updated {dateFormat.format(new Date(property.updated_at))}</span>
             </div>
 
-            {verified ? (
+            {verified && property.visibility === "private" ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-4 text-sm">
+                    <span className="flex items-center gap-1.5 text-copy">
+                        <LockKeyhole size={14} className="shrink-0" aria-hidden /> Private: only you and our team can see it
+                    </span>
+                    <Link href={href} className={buttonVariants({ variant: "outline", className: "h-10 px-4" })}>
+                        Sharing options
+                    </Link>
+                </div>
+            ) : null}
+
+            {verified && property.visibility !== "private" ? (
                 <div className="flex flex-wrap gap-2 border-t border-ink/10 pt-4">
                     <Link href={`/record/${property.prop_id}`} className={buttonVariants({ variant: "cta", className: "h-10 px-4" })}>
                         View public record <ArrowUpRight aria-hidden />

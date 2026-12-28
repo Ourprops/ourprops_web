@@ -115,6 +115,6 @@ export const STATUS_EXPLAINED: Record<string, { label: string; next: string }> =
     submitted: { label: "Sent", next: "We'll start checking it soon." },
     under_review: { label: "Being checked", next: "Our team is checking it. We'll tell you if we need anything." },
     action_required: { label: "We need something from you", next: "See what we asked for, then send it back." },
-    active: { label: "Verified by OurProps", next: "You can share its public record." },
+    active: { label: "Verified by OurProps", next: "You choose whether to share it." },
     suspended: { label: "Verification paused", next: "It isn't shown as verified while we check it again." },
 }

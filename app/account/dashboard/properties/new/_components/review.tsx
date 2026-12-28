@@ -253,7 +253,8 @@ export default function Review() {
                             </p>
                         ) : (
                             <p className="text-sm leading-relaxed text-copy">
-                                Once you submit, your answers and documents are locked while a reviewer checks them.
+                                Once you submit, your answers and documents are locked while a reviewer checks them. Your property stays
+                                private: only you and our team can see it, unless you choose to share it once it&apos;s verified.
                             </p>
                         )}
                         {submit.error && (

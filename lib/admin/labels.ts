@@ -84,6 +84,8 @@ export const BOUNDARY_SOURCE_LABELS: Record<string, string> = {
 }
 
 export const AUDIT_ACTION_LABELS: Record<string, string> = {
+    sharing_turned_on: "Shared by the owner",
+    sharing_turned_off: "Made private by the owner",
     property_submitted: "Submitted by the owner",
     property_review_started: "Review started",
     checkpoint_updated: "Checkpoint updated",

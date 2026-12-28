@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createServiceRoleClient } from "@/lib/supabase/service-role";
+import { currentLegalVersions } from "@/lib/content/legal-versions";
 import { signUpSchema } from "@/lib/validators/signup";
 
 export async function POST(request: NextRequest) {
@@ -58,8 +59,16 @@ export async function POST(request: NextRequest) {
             full_name: fullName,
         });
 
-        if (profileError) {
-            console.error("Error creating profile:", profileError);
+        // The form says that creating an account means agreeing to both documents. This is the record of that, so an
+        // account is never kept without it.
+        const { error: agreementError } = profileError
+            ? { error: null }
+            : await admin
+                  .from("legal_agreements")
+                  .insert((await currentLegalVersions()).map((version) => ({ profile_id: user.id, ...version })));
+
+        if (profileError || agreementError) {
+            console.error("Error creating profile or saving the agreement:", profileError ?? agreementError);
             // Roll back so the user isn't left without a profile and can retry
             const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
             if (deleteError) {

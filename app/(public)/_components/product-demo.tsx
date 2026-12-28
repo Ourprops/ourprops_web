@@ -16,7 +16,7 @@ const SCENES = [
 	{ key: "map", title: "Mark it on the map", text: "Drop a pin where the land is, and trace its boundary if you can." },
 	{ key: "documents", title: "Add your documents", text: "Photos or scans of your indenture, site plan and anything else you have." },
 	{ key: "checks", title: "We check it", text: "Our team checks the owner, the documents, the boundary and any overlapping claims." },
-	{ key: "verified", title: "Verified", text: "The property gets a public record showing exactly what was checked." },
+	{ key: "verified", title: "Verified", text: "The property gets a record showing exactly what was checked. It stays private until you share it." },
 	{ key: "share", title: "Share it", text: "Send the record to a buyer, tenant or family on WhatsApp. Your documents stay private." },
 ] as const
 
