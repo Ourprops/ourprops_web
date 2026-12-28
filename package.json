@@ -10,7 +10,9 @@
     "test": "vitest",
     "studio:build": "SANITY_STUDIO_BASE_PATH=/ sanity build",
     "studio:deploy": "SANITY_STUDIO_BASE_PATH=/ sanity deploy",
-    "emails:build": "tsx scripts/build-emails.ts"
+    "emails:build": "tsx scripts/build-emails.ts",
+    "account": "tsx scripts/account-closure/run.ts",
+    "test:account-closure": "TEST_ACCOUNT_CLOSURE=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run __tests__/account-closure.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
