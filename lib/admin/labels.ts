@@ -97,6 +97,8 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
     review_reopened: "Review reopened",
     changes_requested: "Changes requested",
     property_resubmitted: "Sent back by the owner",
+    account_closing: "Hidden: the owner asked to close their account",
+    account_closed: "The owner's account was closed",
 }
 
 // Falls back to the stored value, so a new status shows up rather than disappearing
