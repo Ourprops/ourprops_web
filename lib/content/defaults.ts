@@ -219,7 +219,7 @@ export const FAQ_DEFAULTS = {
     {
       question: "Who can see my documents?",
       answer:
-        "Only you and our verification team. A property's public record shows what we checked, never the documents themselves or who owns the property.",
+        "Only you and our verification team. Your property is private unless you choose to share it. Its public record then shows what we checked, never the documents themselves or who owns the property.",
     },
     {
       question: "How long does checking take?",

@@ -124,7 +124,8 @@ export default async function IdentityPage() {
                 <p className="flex max-w-2xl gap-2 text-xs text-muted-foreground">
                     <LockKeyhole className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                     Only our verification team sees your document. Once it is verified, we delete the photo and the number, and keep
-                    only the type of document, the country, the expiry date and when we checked it.
+                    the type of document, the country, the expiry date, when it was checked and by whom, and a scrambled code of the
+                    number that stops the same document being used on another account.
                 </p>
             )}
         </OwnerShell>

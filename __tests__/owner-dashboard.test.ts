@@ -13,6 +13,7 @@ function property(fields: Partial<OwnPropertySummary>): OwnPropertySummary {
         region: 'Greater Accra',
         changes_requested_message: null,
         identity_requested: false,
+        visibility: "private",
         updated_at: '2026-11-09T10:00:00Z',
         ...fields,
     }

@@ -459,6 +459,10 @@ Decided 2026-10-29:
 
 18. **Encumbrances, kept simple:** a seventh checkpoint, `encumbrance_clearance`, and one admin-only table, `property_encumbrances`. The admin decides whether each record blocks activation; a blocking one keeps the checkpoint from being verified or waived. The owner sees their own property's encumbrances, without internal notes; the public sees none. No searches table and no expiry; `occupancy_check` stays rejected (section 5). This replaces 11.6.
 
+Decided 2026-12-28:
+
+19. **Private by default:** a property's public record opens only if its owner turns sharing on, with `set_property_sharing`, once it is verified. They can turn it off at any time, including while suspended. Admins can't change it. Existing properties were made private too. Owners and buyers can never see someone else's private property.
+
 ## 11. Proposal: stricter verification rules (for review)
 
 Proposed 2026-10-22. Nothing in this section is built yet. It covers what keeps a property verified after it goes active, and checks the earlier sections leave out. Two items change V1 decisions in section 10 and need sign-off; they are marked **Changes decision N**.

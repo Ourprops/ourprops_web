@@ -27,13 +27,15 @@ export type OwnPropertySummary = {
     changes_requested_message: string | null
     identity_requested: boolean
     updated_at: string
+    // 'private' until the owner shares it
+    visibility: string
 }
 
 /** The owner's properties, most recently changed first */
 export async function listOwnProperties(supabase: SupabaseClient, ownerId: string): Promise<OwnPropertySummary[]> {
     const { data, error } = await supabase
         .from("properties")
-        .select("id, prop_id, name, status, city_town, region, changes_requested_message, identity_requested, updated_at")
+        .select("id, prop_id, name, status, city_town, region, changes_requested_message, identity_requested, updated_at, visibility")
         .eq("submitted_by", ownerId)
         .order("updated_at", { ascending: false })
 
@@ -51,6 +53,8 @@ export type OwnProperty = {
     region: string | null
     updated_at: string
     status: string
+    // 'private' until the owner shares it
+    visibility: string
     suspension_reason: string | null
     changes_requested_message: string | null
     identity_requested: boolean
@@ -81,7 +85,7 @@ export async function getOwnProperty(supabase: SupabaseClient, ownerId: string, 
     const { data: property, error } = await supabase
         .from("properties")
         .select(
-            "id, prop_id, name, property_type, city_town, district_municipality, region, updated_at, status, suspension_reason, changes_requested_message, identity_requested"
+            "id, prop_id, name, property_type, city_town, district_municipality, region, updated_at, status, visibility, suspension_reason, changes_requested_message, identity_requested"
         )
         .eq("id", id)
         .eq("submitted_by", ownerId)

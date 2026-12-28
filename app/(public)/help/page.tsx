@@ -17,7 +17,7 @@ const STEPS = [
     { title: "Send your documents", text: "Indentures, site plans, receipts, letters: photos or scans are fine. If you're not sure what a document is, send it and choose “I'm not sure”." },
     { title: "Verify your identity", text: "Add your Ghana Card, or your passport if you live abroad. You do this once, for all your properties." },
     { title: "We check it", text: "Our team reviews your documents, the boundary, and whether it overlaps another property. If anything is missing, we tell you exactly what." },
-    { title: "Share the result", text: "Once verified, your property has a public record you can send to buyers, tenants or family." },
+    { title: "Share the result", text: "Your property is private. Once it's verified, you can turn on sharing and send its public record to buyers, tenants or family." },
 ]
 
 const QUESTIONS = [
@@ -106,9 +106,9 @@ export default function HelpPage() {
                 </h2>
                 <ul className="grid list-disc gap-2 pl-5 text-sm text-copy">
                     <li>Your documents are private. Only our verification team can open them, and never the public.</li>
-                    <li>A property&apos;s public record shows what we checked, never the documents themselves or who owns it.</li>
+                    <li>Your property is private unless you choose to share it. Its public record shows what we checked, never the documents themselves or who owns it.</li>
                     <li>Our team views Word files and scans only as safe PDF copies, made in an isolated system.</li>
-                    <li>Once your identity is verified, we delete the photo of your card or passport and its number.</li>
+                    <li>Once your identity is verified, we delete the photo of your card or passport and its number. We keep a scrambled code of the number, so nobody else can register with it.</li>
                     <li>Every decision our team makes about your property is recorded, with the reason, so it can be checked later.</li>
                 </ul>
             </section>

@@ -3,7 +3,6 @@ import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 
 import {
-    ArrowUpRight,
     BadgeCheck,
     ChevronRight,
     Circle,
@@ -21,7 +20,6 @@ import { ActionForm } from "@/components/action-form"
 import { ChecklistMark } from "@/components/checklist-mark"
 import { OwnerShell } from "@/components/owner/owner-shell"
 import { PropertyProgress } from "@/components/owner/property-progress"
-import { ShareRecord } from "@/components/owner/share-record"
 import { StatusGlyph } from "@/components/owner/status-glyph"
 import { buttonVariants } from "@/components/ui/button"
 import { changeRequestChecklist } from "@/lib/change-requests"
@@ -39,6 +37,7 @@ import { documentSlotSchema } from "@/lib/validators/property"
 import { Updates } from "../../updates"
 import { resubmitProperty } from "./actions"
 import { RequestUpload } from "./request-upload"
+import { Sharing } from "./sharing"
 
 export const metadata: Metadata = {
     title: "Your property",
@@ -128,20 +127,21 @@ export default async function OwnPropertyPage({ params }: PageProps<"/account/da
                                     <BadgeCheck className="size-5 text-success" aria-hidden /> Verified by OurProps
                                 </h2>
                                 <p className="text-sm text-copy">
-                                    Our team has checked the evidence for this property. Share its public record with buyers, tenants or family,
-                                    so they can see what we checked. Your documents stay private.
+                                    Our team has checked the evidence for this property. You choose whether anyone else can see that.
                                 </p>
                                 <p className="text-xs text-muted-foreground">
                                     Verified is OurProps&apos; review status. It isn&apos;t a guarantee of legal title, and doesn&apos;t replace a
                                     Lands Commission search or legal advice.
                                 </p>
                             </div>
-                            <div className="flex flex-wrap gap-2">
-                                <Link href={`/record/${property.prop_id}`} className={buttonVariants({ variant: "cta", className: "h-10 px-4" })}>
-                                    View public record <ArrowUpRight aria-hidden />
-                                </Link>
-                                <ShareRecord path={`/record/${property.prop_id}`} name={property.name ?? "My property"} />
-                            </div>
+                            <Sharing property={property} />
+                        </section>
+                    ) : null}
+
+                    {/* Paused while shared: the link still opens, saying it isn't currently verified, so it can still be turned off */}
+                    {property.status === "suspended" && property.visibility !== "private" ? (
+                        <section className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
+                            <Sharing property={property} />
                         </section>
                     ) : null}
 
